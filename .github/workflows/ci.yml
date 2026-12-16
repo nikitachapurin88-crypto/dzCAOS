@@ -10,3 +10,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: test -s a.txt
       - run: "! git grep -nE '^(<<<<<<<|>>>>>>>)'"
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir /tmp/scan && git archive HEAD | tar -x -C /tmp/scan
+      - run: docker run --rm -v /tmp/scan:/scan trufflesecurity/trufflehog:latest filesystem /scan --fail --no-update
